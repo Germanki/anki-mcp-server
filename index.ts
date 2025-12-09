@@ -282,7 +282,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     case "get_due_cards": {
       const num = Number(args.num);
 
-      const cards = await findCardsAndOrder("is:due");
+      const cards = await findCardsAndOrder("prop:due<=0");
 
       return {
         content: [{
@@ -295,7 +295,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     case "get_new_cards": {
       const num = Number(args.num);
 
-      const cards = await findCardsAndOrder("is:new");
+      const cards = await findCardsAndOrder("prop:ivl=0");
 
       return {
         content: [{
